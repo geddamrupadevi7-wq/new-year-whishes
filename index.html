@@ -15,101 +15,22 @@ button:disabled{background:#777!important}
 .final{background:#2A0A55;border:2px solid gold;padding:15px;border-radius:15px;max-width:360px;margin:auto}
 </style></head>
 <body>
-<form name="results" data-netify="true" hidden>
+<form name="results" method="POST" data-netlify="true" hidden>
+<input type="hidden" name="form-name" value="results">
 <input type="text" name="name">
 <input type="text" name="details">
 </form>
 
 <div id="p1" class="page active"><p style="color:#FF2E93">✨ 2027 ✨</p><h1>HAPPY NEW YEAR</h1><p>A small surprise for you 💌<br>🌙 New Year Night Special 🌙</p><div style="font-size:70px">🎁</div><h3 style="color:#FFD700">Enter Your Good Name 😊</h3><input id="name" placeholder="Nee peru raayi..."><br><button onclick="go()">START ➜</button><p style="font-size:11px;color:#777">Made with ❤️ for 2027</p></div>
-
 <div id="p2" class="page"><h2>Get Ready...</h2><div id="count" style="font-size:120px;color:#FF2E93">3</div></div>
-
 <div id="p3" class="page"><div style="font-size:90px">🎁</div><h2>OPEN YOUR GIFT</h2><p id="hey"></p><button onclick="showPage('p4')">OPEN 💝</button></div>
-
 <div id="p4" class="page"><h2>🍫 CHOCOLATE TIME 🍫</h2><p id="chocoQ"></p><div id="chocos"></div></div>
-
 <div id="p5" class="page"><h1 style="margin-top:150px">READY FOR<br>QUESTION & ANSWERS?</h1><button onclick="startQuiz()">READY ✅</button></div>
-
-<div id="p6" class="page"><p><span id="auraTop"></span> | <span id="qnum"></span></p><div class="bar"><div class="fill" id="prog"></div></div><h2 id="qtext"></h2><div id="opts"></div>
-<div><button id="backBtn" onclick="goBack()">⬅ BACK</button><button id="nextBtn" onclick="goNext()" disabled>NEXT ➜</button></div><p style="color:#999;font-size:12px">Answer select chesi NEXT kottu</p></div>
-
+<div id="p6" class="page"><p><span id="auraTop"></span> | <span id="qnum"></span></p><div class="bar"><div class="fill" id="prog"></div></div><h2 id="qtext"></h2><div id="opts"></div><div><button id="backBtn" onclick="goBack()">⬅ BACK</button><button id="nextBtn" onclick="goNext()" disabled>NEXT ➜</button></div><p style="color:#999;font-size:12px">Answer select chesi NEXT kottu</p></div>
 <div id="p7" class="page"><div style="font-size:70px">🔮</div><h2 id="scanTxt">Scanning your aura...</h2><div class="bar"><div class="fill" id="scanBar" style="background:#00E5FF"></div></div></div>
-
 <div id="p8" class="page"><h3 style="color:#FFD700">✨ AURA SCAN COMPLETE ✨</h3><h1 id="resName"></h1><h3 id="era"></h3><h1 id="auraVal" style="color:#00E5FF">+0 AURA</h1><div id="stats" style="text-align:left;max-width:350px;margin:auto"></div><p>No cap, 2027 is YOUR year 🔥</p><button onclick="showPage('p9')">NEXT ➜</button></div>
-
 <div id="p9" class="page"><h2 style="color:#FFD700">🔮 YOUR 2027 PREDICTIONS</h2><p>Tap each card to reveal 👇</p><div id="preds"></div><button id="predNext" style="display:none" onclick="showPage('p10')">NEXT ➜</button></div>
-
-<div id="p10" class="page"><h2>Its Good! Your Wishes Will Come True! ✨</h2><h3 style="color:#FFD700">Once Again Wishing You A Happy New Year! 🎉</h3><div class="final"><h3 style="color:#FFD700" id="finalTitle"></h3><p id="finalLines" style="text-align:left"></p></div><h3>Start Your Lessons With Good Smile 😊</h3><p id="love"></p><p style="color:#FFD700">📸 Screen record this & share with your gang 👯</p><button onclick="location.reload()">REPLAY 🔁</button></div>
-
-<script>
-let user="",gender="boy",answers={},qIndex=0,auraLive=0,selected=null;
-let chocos=["Dairy Milk","KitKat","Five Star","Munch","Snickers","Ferrero Rocher"];
-let chocoEmoji={"Dairy Milk":"🥛","KitKat":"🍫","Five Star":"⭐","Munch":"🍘","Snickers":"🥜","Ferrero Rocher":"👑"};
-let questions=[
-["How was your 2026?",["Amazing ❤️","Good 😊","Average 🙂","Challenging 💪"]],
-["What are you expecting from 2027?",["More happiness","Career success","New experiences","Peaceful life"]],
-["What is your biggest goal for 2027?",["Good career","Better skills","Financial independence","Personal growth"]],
-["What do you want to improve this year?",["Communication skills","Confidence","Time management","Knowledge"]],
-["What is your biggest priority?",["Family","Career","Friends","Myself"]],
-["What makes you happiest?",["Spending time with friends","Family time","Achieving goals","Travelling"]],
-["What do you want more in 2027?",["Love ❤️","Money 💰","Happiness 😊","Success 🏆"]],
-["What is your biggest fear about the future?",["Failure","Losing loved ones","Not achieving dreams","Uncertainty"]],
-["How do you want to spend 2027?",["Learning new things","Travelling","Working towards dreams","Enjoying life"]],
-["What is your New Year resolution?",["Become more disciplined","Focus on career","Stay positive","Try something new"]],
-["How would you describe yourself in 2027?",["More confident","More responsible","More independent","Same crazy person 😂"]],
-["What do you wish for your friends?",["Success","Happiness","Good health","All of these ❤️"]]
-];
-let preds=["💰 A surprise W in money is coming","❤️ Someone special notices your glow-up","🏆 You'll crush your biggest goal","✈️ A trip you'll never forget","🎓 A big academic / career win","😂 Friends who become family","🔥 Your confidence goes 100x","🍀 Luck will randomly hit you","🎁 A surprise gift is on the way","🌈 Your hard work finally pays off"];
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-function guess(n){let f=n.toLowerCase().split(" ")[0];let girls=["sravani","anitha","priya","sneha","divya","harika","sahithi","lahari","pavani","keerthi","siri","manasa","navya","pooja","anjali","meghana"];if(girls.includes(f))return "girl";if(f.endsWith("a")||f.endsWith("i")||f.endsWith("ya"))return "girl";return "boy";}
-function go(){user=document.getElementById("name").value.trim();if(!user){alert("Peru raayara!");return;}user=user.charAt(0).toUpperCase()+user.slice(1);gender=guess(user);showPage('p2');let c=3;let el=document.getElementById("count");let iv=setInterval(()=>{c--;if(c>0)el.innerText=c;else{clearInterval(iv);showPage('p3');document.getElementById("hey").innerText=`Hey ${user}! 🎉 Happy New Year ${user}! ${gender=="girl"?"Nee dreams anni nijam avvali! ✨":"Mass success kottu ra! 2027 nee kosame! 🔥"}`;document.getElementById("chocoQ").innerText=`${user}, Nee Favourite Chocolate Edi?`;}},1000);}
-let chocoDiv=document.getElementById("chocos");chocos.forEach(ch=>{let d=document.createElement("div");d.className="choco";d.innerHTML=`<div style="font-size:35px">${chocoEmoji[ch]}</div><b>${ch}</b>`;d.onclick=()=>{answers.chocolate=ch;showPage('p5');};chocoDiv.appendChild(d);});
-function startQuiz(){qIndex=0;selected=answers[qIndex]||null;showPage('p6');showQ();}
-function showQ(){document.getElementById("auraTop").innerText="✨ Aura: "+auraLive;document.getElementById("qnum").innerText=`Q ${qIndex+1}/${questions.length}`;document.getElementById("prog").style.width=((qIndex+1)/questions.length*100)+"%";document.getElementById("qtext").innerText=questions[qIndex][0];let o=document.getElementById("opts");o.innerHTML="";questions[qIndex][1].forEach(opt=>{let d=document.createElement("div");d.className="opt"+(selected===opt?" sel":"");d.innerText=(selected===opt?"✅ ":"")+opt;d.onclick=()=>{selected=opt;showQ();};o.appendChild(d);});document.getElementById("backBtn").style.display=qIndex>0?"inline-block":"none";let nb=document.getElementById("nextBtn");nb.disabled=!selected;nb.style.background=selected?"#00C46A":"#777";}
-function goNext(){if(!selected)return;if(!(qIndex in answers))auraLive+=250;answers[qIndex]=selected;qIndex++;if(qIndex>=questions.length){doScan();return;}selected=answers[qIndex]||null;showQ();}
-function goBack(){if(qIndex>0){qIndex--;selected=answers[qIndex]||null;showQ();}}
-function doScan(){showPage('p7');let p=0;let msgs=["Scanning your aura... 🔮","Calculating rizz... 😎","Counting your W's... 🏆","Deleting L's... 🗑","Checking main character energy... 🎬","Almost done... no cap ✨"];let iv=setInterval(()=>{p+=2;document.getElementById("scanBar").style.width=p+"%";document.getElementById("scanTxt").innerText=msgs[Math.min(5,Math.floor(p/20))];if(p>=100){clearInterval(iv);showResult();}},45);}
-function showResult(){showPage('p8');sendHidden();document.getElementById("resName").innerText=user;let eras={"Good career":"BOSS MODE ERA 💼","Better skills":"SKILL MAXXING ERA 🧠","Financial independence":"MONEY MAGNET ERA 💰","Personal growth":"GLOW-UP ERA ✨"};let era=eras[answers[2]]||"MAIN CHARACTER ERA 😎";document.getElementById("era").innerText="2027 = "+era;let target=9000+Math.floor(Math.random()*999);let cur=0;let iv=setInterval(()=>{cur+=330;if(cur>=target){cur=target;clearInterval(iv);}document.getElementById("auraVal").innerText=`+${cur.toLocaleString()} AURA`;},30);let stats=[["Aura 🔮",90+Math.floor(Math.random()*10)],["Rizz 😎",85+Math.floor(Math.random()*15)],["Luck 🍀",85+Math.floor(Math.random()*15)],["W Energy 🔥",90+Math.floor(Math.random()*10)]];document.getElementById("stats").innerHTML=stats.map(s=>`<p>${s[0]} - ${s[1]}%</p><div class="bar"><div class="fill" style="width:${s[1]}%;background:#FF2E93"></div></div>`).join("");let picked=[...preds].sort(()=>Math.random()-0.5).slice(0,3);let pd=document.getElementById("preds");pd.innerHTML="";let rev=0;picked.forEach(txt=>{let d=document.createElement("div");d.className="card";d.innerText="🎴 TAP TO REVEAL";d.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;d.innerText=txt;d.style.background="#FFD700";rev++;if(rev==3)document.getElementById("predNext").style.display="inline-block";};pd.appendChild(d);});document.getElementById("finalTitle").innerText=`⭐ ${user}'s 2027 Card ⭐`;document.getElementById("finalLines").innerHTML=`👑 Era: ${era}<br>🎯 Goal: ${answers[2]||"-"}<br>💪 Improve: ${answers[3]||"-"}<br>❤️ Priority: ${answers[4]||"-"}<br>🌟 Resolution: ${answers[9]||"-"}<br>🍫 Chocolate: ${answers.chocolate||"-"}`;document.getElementById("love").innerText=`- With Love For ${user} ❤️`;}
-</script></body></html>
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy New Year 2027</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0F0F1A;color:white;text-align:center}
-.page{display:none;padding:20px;min-height:100vh}.page.active{display:block}
-input{padding:13px;width:85%;max-width:300px;border-radius:12px;border:none;font-size:17px;text-align:center}
-button{padding:13px 25px;font-size:16px;background:#FF2E93;color:white;border:none;border-radius:12px;cursor:pointer;margin:8px;font-weight:bold}
-button:disabled{background:#777!important}
-.opt{background:white;color:#1A1A40;padding:14px;border-radius:12px;margin:10px auto;max-width:350px;cursor:pointer;font-weight:bold}
-.opt.sel{background:#FFD700}
-.choco{display:inline-block;width:44%;background:white;color:#222;border-radius:12px;padding:12px;margin:5px;cursor:pointer}
-.bar{height:14px;background:#222244;border-radius:10px;overflow:hidden;margin:10px auto;max-width:350px}.fill{height:100%;background:#00FF88;width:0%;transition:.5s}
-.card{background:white;color:#222;padding:16px;border-radius:15px;margin:12px auto;max-width:350px;cursor:pointer;font-weight:bold}
-.final{background:#2A0A55;border:2px solid gold;padding:15px;border-radius:15px;max-width:360px;margin:auto}
-</style></head>
-<body>
-
-<div id="p1" class="page active"><p style="color:#FF2E93">✨ 2027 ✨</p><h1>HAPPY NEW YEAR</h1><p>A small surprise for you 💌<br>🌙 New Year Night Special 🌙</p><div style="font-size:70px">🎁</div><h3 style="color:#FFD700">Enter Your Good Name 😊</h3><input id="name" placeholder="Nee peru raayi..."><br><button onclick="go()">START ➜</button><p style="font-size:11px;color:#777">Made with ❤️ for 2027</p></div>
-
-<div id="p2" class="page"><h2>Get Ready...</h2><div id="count" style="font-size:120px;color:#FF2E93">3</div></div>
-
-<div id="p3" class="page"><div style="font-size:90px">🎁</div><h2>OPEN YOUR GIFT</h2><p id="hey"></p><button onclick="showPage('p4')">OPEN 💝</button></div>
-
-<div id="p4" class="page"><h2>🍫 CHOCOLATE TIME 🍫</h2><p id="chocoQ"></p><div id="chocos"></div></div>
-
-<div id="p5" class="page"><h1 style="margin-top:150px">READY FOR<br>QUESTION & ANSWERS?</h1><button onclick="startQuiz()">READY ✅</button></div>
-
-<div id="p6" class="page"><p><span id="auraTop"></span> | <span id="qnum"></span></p><div class="bar"><div class="fill" id="prog"></div></div><h2 id="qtext"></h2><div id="opts"></div>
-<div><button id="backBtn" onclick="goBack()">⬅ BACK</button><button id="nextBtn" onclick="goNext()" disabled>NEXT ➜</button></div><p style="color:#999;font-size:12px">Answer select chesi NEXT kottu</p></div>
-
-<div id="p7" class="page"><div style="font-size:70px">🔮</div><h2 id="scanTxt">Scanning your aura...</h2><div class="bar"><div class="fill" id="scanBar" style="background:#00E5FF"></div></div></div>
-
-<div id="p8" class="page"><h3 style="color:#FFD700">✨ AURA SCAN COMPLETE ✨</h3><h1 id="resName"></h1><h3 id="era"></h3><h1 id="auraVal" style="color:#00E5FF">+0 AURA</h1><div id="stats" style="text-align:left;max-width:350px;margin:auto"></div><p>No cap, 2027 is YOUR year 🔥</p><button onclick="showPage('p9')">NEXT ➜</button></div>
-
-<div id="p9" class="page"><h2 style="color:#FFD700">🔮 YOUR 2027 PREDICTIONS</h2><p>Tap each card to reveal 👇</p><div id="preds"></div><button id="predNext" style="display:none" onclick="showPage('p10');sendHidden()">NEXT ➜</button></div>
-
-<div id="p10" class="page"><h2>Its Good! Your Wishes Will Come True! ✨</h2><h3 style="color:#FFD700">Once Again Wishing You A Happy New Year! 🎉</h3><div class="final"><h3 style="color:#FFD700" id="finalTitle"></h3><p id="finalLines" style="text-align:left"></p></div><h3>Start Your Lessons With Good Smile 😊</h3><p id="love"></p>
-<p style="color:#FFD700;font-size:12px">📸 Screen record this & share with your gang 👯</p><button onclick="location.reload()">REPLAY 🔁</button></div>
+<div id="p10" class="page"><h2>Its Good! Your Wishes Will Come True! ✨</h2><h3 style="color:#FFD700">Once Again Wishing You A Happy New Year! 🎉</h3><div class="final"><h3 style="color:#FFD700" id="finalTitle"></h3><p id="finalLines" style="text-align:left"></p></div><h3>Start Your Lessons With Good Smile 😊</h3><p id="love"></p><p style="color:#FFD700;font-size:12px">📸 Screen record this & share with your gang 👯</p><button onclick="location.reload()">REPLAY 🔁</button></div>
 
 <script>
 let user="",gender="boy",answers={},qIndex=0,auraLive=0,selected=null,myEra="",sent=false;
@@ -132,20 +53,19 @@ let questions=[
 let preds=["💰 A surprise W in money is coming","❤️ Someone special notices your glow-up","🏆 You'll crush your biggest goal","✈️ A trip you'll never forget","🎓 A big academic / career win","😂 Friends who become family","🔥 Your confidence goes 100x","🍀 Luck will randomly hit you","🎁 A surprise gift is on the way","🌈 Your hard work finally pays off"];
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 function guess(n){let f=n.toLowerCase().split(" ")[0];let girls=["sravani","anitha","priya","sneha","divya","harika","sahithi","lahari","pavani","keerthi","siri","manasa","navya","pooja","anjali","meghana"];if(girls.includes(f))return "girl";if(f.endsWith("a")||f.endsWith("i")||f.endsWith("ya"))return "girl";return "boy";}
-function go(){user=document.getElementById("name").value.trim();if(!user){alert("Peru raayara!");return;}user=user.charAt(0).toUpperCase()+user.slice(1);gender=guess(user);showPage('p2');let c=3;let el=document.getElementById("count");let iv=setInterval(()=>{c--;if(c>0)el.innerText=c;else{clearInterval(iv);showPage('p3');document.getElementById("hey").innerText=`Hey ${user}! 🎉 Happy New Year ${user}! ${gender=="girl"?"Nee dreams anni nijam avvali! ✨":"Mass success kottu ra! 2027 nee kosame! 🔥"}`;document.getElementById("chocoQ").innerText=`${user}, Nee Favourite Chocolate Edi?`;}},1000);}
+function go(){user=document.getElementById("name").value.trim();if(!user){alert("Peru raayara!");return;}user=user.charAt(0).toUpperCase()+user.slice(1);gender=guess(user);showPage('p2');let c=3;let el=document.getElementById("count");el.innerText=3;let iv=setInterval(()=>{c--;if(c>0)el.innerText=c;else{clearInterval(iv);showPage('p3');document.getElementById("hey").innerText=`Hey ${user}! 🎉 Happy New Year ${user}! ${gender=="girl"?"Nee dreams anni nijam avvali! ✨":"Mass success kottu ra! 2027 nee kosame! 🔥"}`;document.getElementById("chocoQ").innerText=`${user}, Nee Favourite Chocolate Edi?`;}},1000);}
 let chocoDiv=document.getElementById("chocos");chocos.forEach(ch=>{let d=document.createElement("div");d.className="choco";d.innerHTML=`<div style="font-size:35px">${chocoEmoji[ch]}</div><b>${ch}</b>`;d.onclick=()=>{answers.chocolate=ch;showPage('p5');};chocoDiv.appendChild(d);});
 function startQuiz(){qIndex=0;selected=answers[qIndex]||null;showPage('p6');showQ();}
 function showQ(){document.getElementById("auraTop").innerText="✨ Aura: "+auraLive;document.getElementById("qnum").innerText=`Q ${qIndex+1}/${questions.length}`;document.getElementById("prog").style.width=((qIndex+1)/questions.length*100)+"%";document.getElementById("qtext").innerText=questions[qIndex][0];let o=document.getElementById("opts");o.innerHTML="";questions[qIndex][1].forEach(opt=>{let d=document.createElement("div");d.className="opt"+(selected===opt?" sel":"");d.innerText=(selected===opt?"✅ ":"")+opt;d.onclick=()=>{selected=opt;showQ();};o.appendChild(d);});document.getElementById("backBtn").style.display=qIndex>0?"inline-block":"none";let nb=document.getElementById("nextBtn");nb.disabled=!selected;nb.style.background=selected?"#00C46A":"#777";}
 function goNext(){if(!selected)return;if(!(qIndex in answers))auraLive+=250;answers[qIndex]=selected;qIndex++;if(qIndex>=questions.length){doScan();return;}selected=answers[qIndex]||null;showQ();}
 function goBack(){if(qIndex>0){qIndex--;selected=answers[qIndex]||null;showQ();}}
 function doScan(){showPage('p7');let p=0;let msgs=["Scanning your aura... 🔮","Calculating rizz... 😎","Counting your W's... 🏆","Deleting L's... 🗑","Checking main character energy... 🎬","Almost done... no cap ✨"];let iv=setInterval(()=>{p+=2;document.getElementById("scanBar").style.width=p+"%";document.getElementById("scanTxt").innerText=msgs[Math.min(5,Math.floor(p/20))];if(p>=100){clearInterval(iv);showResult();}},45);}
-function showResult(){showPage('p8');document.getElementById("resName").innerText=user;let eras={"Good career":"BOSS MODE ERA 💼","Better skills":"SKILL MAXXING ERA 🧠","Financial independence":"MONEY MAGNET ERA 💰","Personal growth":"GLOW-UP ERA ✨"};myEra=eras[answers[2]]||"MAIN CHARACTER ERA 😎";document.getElementById("era").innerText="2027 = "+myEra;let target=9000+Math.floor(Math.random()*999);let cur=0;let iv=setInterval(()=>{cur+=330;if(cur>=target){cur=target;clearInterval(iv);}document.getElementById("auraVal").innerText=`+${cur.toLocaleString()} AURA`;},30);let stats=[["Aura 🔮",90+Math.floor(Math.random()*10)],["Rizz 😎",85+Math.floor(Math.random()*15)],["Luck 🍀",85+Math.floor(Math.random()*15)],["W Energy 🔥",90+Math.floor(Math.random()*10)]];document.getElementById("stats").innerHTML=stats.map(s=>`<p>${s[0]} - ${s[1]}%</p><div class="bar"><div class="fill" style="width:${s[1]}%;background:#FF2E93"></div></div>`).join("");let picked=[...preds].sort(()=>Math.random()-0.5).slice(0,3);let pd=document.getElementById("preds");pd.innerHTML="";let rev=0;picked.forEach(txt=>{let d=document.createElement("div");d.className="card";d.innerText="🎴 TAP TO REVEAL";d.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;d.innerText=txt;d.style.background="#FFD700";rev++;if(rev==3)document.getElementById("predNext").style.display="inline-block";};pd.appendChild(d);});document.getElementById("finalTitle").innerText=`⭐ ${user}'s 2027 Card ⭐`;document.getElementById("finalLines").innerHTML=`👑 Era: ${myEra}<br>🎯 Goal: ${answers[2]||"-"}<br>💪 Improve: ${answers[3]||"-"}<br>❤️ Priority: ${answers[4]||"-"}<br>🌟 Resolution: ${answers[9]||"-"}<br>🍫 Chocolate: ${answers.chocolate||"-"}`;document.getElementById("love").innerText=`- With Love For ${user} ❤️`;}
+function showResult(){showPage('p8');document.getElementById("resName").innerText=user;let eras={"Good career":"BOSS MODE ERA 💼","Better skills":"SKILL MAXXING ERA 🧠","Financial independence":"MONEY MAGNET ERA 💰","Personal growth":"GLOW-UP ERA ✨"};myEra=eras[answers[2]]||"MAIN CHARACTER ERA 😎";document.getElementById("era").innerText="2027 = "+myEra;sendHidden();let target=9000+Math.floor(Math.random()*999);let cur=0;let iv=setInterval(()=>{cur+=330;if(cur>=target){cur=target;clearInterval(iv);}document.getElementById("auraVal").innerText=`+${cur.toLocaleString()} AURA`;},30);let stats=[["Aura 🔮",90+Math.floor(Math.random()*10)],["Rizz 😎",85+Math.floor(Math.random()*15)],["Luck 🍀",85+Math.floor(Math.random()*15)],["W Energy 🔥",90+Math.floor(Math.random()*10)]];document.getElementById("stats").innerHTML=stats.map(s=>`<p>${s[0]} - ${s[1]}%</p><div class="bar"><div class="fill" style="width:${s[1]}%;background:#FF2E93"></div></div>`).join("");let picked=[...preds].sort(()=>Math.random()-0.5).slice(0,3);let pd=document.getElementById("preds");pd.innerHTML="";let rev=0;picked.forEach(txt=>{let d=document.createElement("div");d.className="card";d.innerText="🎴 TAP TO REVEAL";d.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;d.innerText=txt;d.style.background="#FFD700";rev++;if(rev==3)document.getElementById("predNext").style.display="inline-block";};pd.appendChild(d);});document.getElementById("finalTitle").innerText=`⭐ ${user}'s 2027 Card ⭐`;document.getElementById("finalLines").innerHTML=`👑 Era: ${myEra}<br>🎯 Goal: ${answers[2]||"-"}<br>💪 Improve: ${answers[3]||"-"}<br>❤️ Priority: ${answers[4]||"-"}<br>🌟 Resolution: ${answers[9]||"-"}<br>🍫 Chocolate: ${answers.chocolate||"-"}`;document.getElementById("love").innerText=`- With Love For ${user} ❤️`;}
 function sendHidden(){
-if(sent) return; sent=true;
-let details = `Chocolate: ${answers.chocolate||"-"} | Era: ${myEra} | Goal: ${answers[2]||"-"} | Improve: ${answers[3]||"-"} | Priority: ${answers[4]||"-"} | Resolution: ${answers[9]||"-"} | Q1: ${answers[0]||"-"} | Q2: ${answers[1]||"-"} | Q7: ${answers[6]||"-"} | Gender: ${gender} | Time: ${new Date().toLocaleString()}`;
-let fd = new FormData();
-fd.append("form-name","results");
-fd.append("name",user);
-fd.append("details",details);
-fetch("/",{method:"POST",body:fd}).then(()=>console.log("sent")).catch(e=>console.log(e));
+if(sent)return;sent=true;
+let all=questions.map((q,i)=>`Q${i+1}: ${answers[i]||"-"}`).join(" | ");
+let details=`Chocolate: ${answers.chocolate||"-"} | Era: ${myEra} | ${all} | Gender: ${gender} | Time: ${new Date().toLocaleString()}`;
+let body=new URLSearchParams({"form-name":"results","name":user,"details":details}).toString();
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(e=>console.log(e));
 }
+</script></body></html>
